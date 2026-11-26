@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.fueleconomy.gov)",
+      "Bash(C:/Git/CalculadoraDeCombustible/pom.xml:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/resources/application.properties:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/FuelCalculatorApplication.java:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/model/MenuItem.java:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/model/MenuItems.java:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/model/VehicleData.java:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/config/AppConfig.java:*)",
+      "Bash(__NEW_LINE_eebf83584391e98e__ mkdir -p C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/config)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/service/FuelEconomyService.java:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/java/com/fuelcalculator/controller/VehicleController.java:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/resources/templates/index.html:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/resources/static/js/app.js:*)",
+      "Bash(C:/Git/CalculadoraDeCombustible/src/main/resources/static/css/styles.css:*)",
+      "mcp__acp__Edit",
+      "mcp__acp__Write",
+      "mcp__idea__create_new_file",
+      "WebFetch(domain:developers.google.com)",
+      "Bash(./mvnw spring-boot:run:*)",
+      "Bash(echo:*)",
+      "Bash(where:*)",
+      "Bash(\"C:\\\\Program Files\\\\Common Files\\\\Oracle\\\\Java\\\\javapath\\\\java.exe\" -version)",
+      "Bash(JAVA_HOME=\"/c/Program Files/Java/jdk-24\" ./mvnw spring-boot:run:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)"
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Combustible</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="page-header">
+        <h1>&#9981; Calculadora de Combustible</h1>
+        <p class="subtitle">Selecciona tu veh&iacute;culo y planifica tu ruta</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SECCION 1: Calculadora de vehiculos -->
+        <section class="section-block">
+            <h2>&#128663; Consumo del Veh&iacute;culo</h2>
+
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="year">A&ntilde;o</label>
+                    <select id="year" onchange="loadMakes()">
+                        <option value="">-- Selecciona un a&ntilde;o --</option>
+                        <option th:each="y : ${years}" th:value="${y.value}" th:text="${y.text}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="make">Marca</label>
+                    <select id="make" onchange="loadModels()" disabled>
+                        <option value="">-- Selecciona una marca --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Modelo</label>
+                    <select id="model" onchange="loadOptions()" disabled>
+                        <option value="">-- Selecciona un modelo --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="options">Motorizaci&oacute;n / Versi&oacute;n</label>
+                    <select id="options" onchange="loadVehicleData()" disabled>
+                        <option value="">-- Selecciona una versi&oacute;n --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loading" class="loading" style="display:none;">
+                <div class="spinner"></div>
+                <span>Cargando datos...</span>
+            </div>
+
+            <div id="results" class="results" style="display:none;">
+                <h3 class="results-title">Datos del Veh&iacute;culo</h3>
+
+                <div class="vehicle-info">
+                    <div class="info-card">
+                        <h3>Informaci&oacute;n General</h3>
+                        <div class="info-row">
+                            <span class="label">Veh&iacute;culo:</span>
+                            <span id="vehicleName" class="value"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Clase:</span>
+                            <span id="vehicleClass" class="value"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Motor:</span>
+                            <span id="engine" class="value"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Transmisi&oacute;n:</span>
+                            <span id="transmission" class="value"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Tracci&oacute;n:</span>
+                            <span id="drive" class="value"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Combustible:</span>
+                            <span id="fuelType" class="value"></span>
+                        </div>
+                    </div>
+
+                    <div class="info-card consumption-card">
+                        <h3>Consumo de Combustible</h3>
+                        <div class="consumption-grid">
+                            <div class="consumption-item">
+                                <div class="consumption-icon">&#127961;</div>
+                                <div class="consumption-label">Ciudad</div>
+                                <div id="cityMpg" class="consumption-value"></div>
+                                <div id="cityLkm" class="consumption-metric"></div>
+                            </div>
+                            <div class="consumption-item">
+                                <div class="consumption-icon">&#128739;</div>
+                                <div class="consumption-label">Carretera</div>
+                                <div id="hwyMpg" class="consumption-value"></div>
+                                <div id="hwyLkm" class="consumption-metric"></div>
+                            </div>
+                            <div class="consumption-item highlight">
+                                <div class="consumption-icon">&#128200;</div>
+                                <div class="consumption-label">Combinado</div>
+                                <div id="combMpg" class="consumption-value"></div>
+                                <div id="combLkm" class="consumption-metric"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Emisiones</h3>
+                        <div class="info-row">
+                            <span class="label">CO2 (g/km):</span>
+                            <span id="co2" class="value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION 2: Planificador de rutas -->
+        <section class="section-block">
+            <h2>&#128506; Planificador de Ruta</h2>
+
+            <!-- Mensaje cuando no hay vehiculo seleccionado -->
+            <div id="vehicleRequiredMsg" class="vehicle-required-msg">
+                <div class="vehicle-required-icon">&#128663;</div>
+                <p>Selecciona un veh&iacute;culo arriba para poder planificar tu ruta y calcular el consumo de combustible.</p>
+            </div>
+
+            <!-- Contenido de rutas (oculto hasta seleccionar vehiculo) -->
+            <div id="routeContent" style="display:none;">
+                <div id="selectedVehicleBadge" class="selected-vehicle-badge"></div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="origin">Origen</label>
+                        <input type="text" id="origin" placeholder="Ej: Madrid, Espa&ntilde;a">
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destino</label>
+                        <input type="text" id="destination" placeholder="Ej: Barcelona, Espa&ntilde;a">
+                    </div>
+                    <button id="btnCalculateRoute" class="btn-calculate" onclick="calculateRoute()">
+                        Calcular Ruta
+                    </button>
+                </div>
+
+                <div id="map" class="map-container"></div>
+
+                <div id="routeLoading" class="loading" style="display:none;">
+                    <div class="spinner"></div>
+                    <span>Calculando ruta...</span>
+                </div>
+
+                <div id="routeResults" class="results" style="display:none;">
+                    <div class="info-card">
+                        <h3>Resumen de la Ruta</h3>
+                        <div class="route-summary-grid">
+                            <div class="consumption-item">
+                                <div class="consumption-icon">&#128663;</div>
+                                <div class="consumption-label">Distancia</div>
+                                <div id="totalDistance" class="consumption-value"></div>
+                            </div>
+                            <div class="consumption-item">
+                                <div class="consumption-icon">&#9200;</div>
+                                <div class="consumption-label">Tiempo</div>
+                                <div id="totalDuration" class="consumption-value"></div>
+                            </div>
+                            <div class="consumption-item highlight">
+                                <div class="consumption-icon">&#128200;</div>
+                                <div class="consumption-label">Vel. Media</div>
+                                <div id="avgSpeed" class="consumption-value"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Consumo Estimado</h3>
+                        <div class="route-summary-grid">
+                            <div class="consumption-item highlight">
+                                <div class="consumption-icon">&#9981;</div>
+                                <div class="consumption-label">Total</div>
+                                <div id="totalFuel" class="consumption-value"></div>
+                            </div>
+                            <div class="consumption-item">
+                                <div class="consumption-icon">&#128200;</div>
+                                <div class="consumption-label">Media</div>
+                                <div id="avgConsumption" class="consumption-value"></div>
+                            </div>
+                            <div class="consumption-item">
+                                <div class="consumption-icon">&#128167;</div>
+                                <div class="consumption-label">Combustible</div>
+                                <div id="fuelTypeRoute" class="consumption-value"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Detalle por Tramo</h3>
+                        <div class="segments-table-wrapper">
+                            <table class="segments-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Instrucci&oacute;n</th>
+                                        <th>Distancia</th>
+                                        <th>Tiempo</th>
+                                        <th>Velocidad</th>
+                                        <th>Consumo</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="segmentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+    <script>
+        (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]);for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.googleapis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once."):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+            key: "[[${googleMapsApiKey}]]",
+            v: "weekly"
+        });
+    </script>
+    <script th:src="@{/js/maps.js}"></script>
+    <script>
+        google.maps.importLibrary('maps').then(function() { initMap(); });
+    </script>
+</body>
+</html>

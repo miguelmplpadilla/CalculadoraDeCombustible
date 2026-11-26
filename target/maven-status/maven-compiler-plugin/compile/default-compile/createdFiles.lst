@@ -1,0 +1,7 @@
+com\fuelcalculator\FuelCalculatorApplication.class
+com\fuelcalculator\model\MenuItem.class
+com\fuelcalculator\config\AppConfig.class
+com\fuelcalculator\model\VehicleData.class
+com\fuelcalculator\model\MenuItems.class
+com\fuelcalculator\controller\VehicleController.class
+com\fuelcalculator\service\FuelEconomyService.class

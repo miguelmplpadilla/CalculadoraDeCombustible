@@ -1,0 +1,439 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+/* ===== Page header ===== */
+.page-header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 0;
+    font-size: 1.05rem;
+}
+
+/* ===== Single column layout ===== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+.section-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 24px;
+}
+
+.section-block h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+/* ===== Form section ===== */
+.form-section {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+select:hover:not(:disabled) {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.12);
+}
+
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.25);
+}
+
+select:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* ===== Text inputs (route panel) ===== */
+input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+input[type="text"]:hover {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.12);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.25);
+}
+
+input[type="text"]::placeholder {
+    color: #666;
+}
+
+/* ===== Calculate button ===== */
+.btn-calculate {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+}
+
+.btn-calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+}
+
+.btn-calculate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== Map container ===== */
+.map-container {
+    width: 100%;
+    height: 350px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3);
+}
+
+/* ===== Loading ===== */
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    color: #aaa;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Results ===== */
+.results {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.results h2,
+.results-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.vehicle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===== Info cards ===== */
+.info-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+}
+
+.info-card:last-child {
+    margin-bottom: 0;
+}
+
+.info-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #667eea;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 10px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row .label {
+    color: #999;
+    font-weight: 500;
+}
+
+.info-row .value {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ===== Consumption / summary grids ===== */
+.consumption-grid,
+.route-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.consumption-item {
+    text-align: center;
+    padding: 20px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.consumption-item.highlight {
+    background: rgba(102,126,234,0.1);
+    border-color: rgba(102,126,234,0.3);
+}
+
+.consumption-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.consumption-label {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.consumption-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.consumption-metric {
+    font-size: 1rem;
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* ===== Segments table ===== */
+.segments-table-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+.segments-table-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.segments-table-wrapper::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.03);
+}
+
+.segments-table-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(102,126,234,0.4);
+    border-radius: 3px;
+}
+
+.segments-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.segments-table thead {
+    position: sticky;
+    top: 0;
+    background: rgba(30, 30, 60, 0.95);
+    z-index: 1;
+}
+
+.segments-table th {
+    padding: 10px 8px;
+    text-align: left;
+    color: #667eea;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.segments-table td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #ccc;
+}
+
+.segments-table tr:hover td {
+    background: rgba(255,255,255,0.03);
+}
+
+.segments-table .speed-cell {
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ===== Vehicle required message ===== */
+.vehicle-required-msg {
+    text-align: center;
+    padding: 60px 24px;
+    color: #888;
+}
+
+.vehicle-required-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.vehicle-required-msg p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* ===== Selected vehicle badge ===== */
+.selected-vehicle-badge {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* ===== Fuel cell in table ===== */
+.segments-table .fuel-cell {
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .consumption-grid,
+    .route-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .page-header {
+        padding: 20px 12px 12px;
+    }
+
+    .container {
+        padding: 12px 12px 20px;
+    }
+
+    .section-block {
+        padding: 16px;
+    }
+
+    .map-container {
+        height: 250px;
+    }
+}
