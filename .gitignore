@@ -1,0 +1,4 @@
+# Credenciales: nunca deben subirse al repositorio
+*service-account*.json
+*firebase-adminsdk*.json
+.env

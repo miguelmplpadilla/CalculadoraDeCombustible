@@ -1,0 +1,8 @@
+com/fuelcalculator/service/UkCatalogClientTest.class
+com/fuelcalculator/moderation/ContentFilterTest.class
+com/fuelcalculator/ApplicationStartupTest.class
+com/fuelcalculator/service/EuropeanCatalogClientTest.class
+com/fuelcalculator/service/TestCatalogs.class
+com/fuelcalculator/userdata/UserVehicleServiceTest.class
+com/fuelcalculator/userdata/UserVehicleServiceTest$InMemoryRepository.class
+com/fuelcalculator/service/VehicleCatalogServiceTest.class

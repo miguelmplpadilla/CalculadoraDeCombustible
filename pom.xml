@@ -15,7 +15,7 @@
     <artifactId>calculadora-combustible</artifactId>
     <version>1.0.0</version>
     <name>Calculadora de Combustible</name>
-    <description>Calculadora de consumo de combustible usando FuelEconomy.gov API</description>
+    <description>Calculadora de consumo de combustible usando los datos de FuelEconomy.gov</description>
 
     <properties>
         <java.version>17</java.version>
@@ -30,9 +30,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
+        <!-- Firestore (coches añadidos por los usuarios) -->
         <dependency>
-            <groupId>com.fasterxml.jackson.dataformat</groupId>
-            <artifactId>jackson-dataformat-xml</artifactId>
+            <groupId>com.google.firebase</groupId>
+            <artifactId>firebase-admin</artifactId>
+            <version>9.12.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

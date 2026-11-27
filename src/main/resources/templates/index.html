@@ -18,50 +18,161 @@
         <section class="section-block">
             <h2>&#128663; Buscar Veh&iacute;culo</h2>
 
-            <div class="form-section">
-                <div class="form-group">
-                    <label for="year">A&ntilde;o</label>
-                    <select id="year" onchange="loadMakes()">
-                        <option value="">-- Selecciona un a&ntilde;o --</option>
-                        <option th:each="y : ${years}" th:value="${y.value}" th:text="${y.text}"></option>
-                    </select>
+            <form id="searchForm" class="search-bar" role="search">
+                <input type="search" id="searchQuery" autocomplete="off"
+                       placeholder="Busca por marca, modelo o a&ntilde;o (ej: Toyota Corolla 2018, Tesla, h&iacute;brido...)">
+                <button type="submit" class="btn-search">&#128269; Buscar</button>
+            </form>
+
+            <div class="search-layout">
+                <aside class="filters" aria-label="Filtros">
+                    <div class="filters-header">
+                        <h3>Filtros</h3>
+                        <button type="button" id="btnClearFilters" class="btn-link">Limpiar todo</button>
+                    </div>
+
+                    <div id="facetMake"></div>
+
+                    <div class="filter-group">
+                        <h4>A&ntilde;o</h4>
+                        <div class="range-inputs">
+                            <select id="yearFrom" aria-label="A&ntilde;o desde"><option value="">Desde</option></select>
+                            <span>&ndash;</span>
+                            <select id="yearTo" aria-label="A&ntilde;o hasta"><option value="">Hasta</option></select>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Consumo m&aacute;x. (combinado)</h4>
+                        <select id="maxConsumption">
+                            <option value="">Cualquiera</option>
+                            <option value="4">Hasta 4 L/100km</option>
+                            <option value="5">Hasta 5 L/100km</option>
+                            <option value="6">Hasta 6 L/100km</option>
+                            <option value="7">Hasta 7 L/100km</option>
+                            <option value="8">Hasta 8 L/100km</option>
+                            <option value="10">Hasta 10 L/100km</option>
+                            <option value="12">Hasta 12 L/100km</option>
+                            <option value="15">Hasta 15 L/100km</option>
+                        </select>
+                    </div>
+
+                    <div id="facetContainer"></div>
+                </aside>
+
+                <div class="search-main">
+                    <div class="results-toolbar">
+                        <span id="resultsCount" class="results-count"></span>
+                        <label class="sort-label">Ordenar por
+                            <select id="sort">
+                                <option value="relevance">Relevancia</option>
+                                <option value="popular_es">M&aacute;s vendidos en Espa&ntilde;a</option>
+                                <option value="make_asc">Marca (A-Z)</option>
+                                <option value="year_desc">A&ntilde;o (m&aacute;s nuevo)</option>
+                                <option value="year_asc">A&ntilde;o (m&aacute;s antiguo)</option>
+                                <option value="consumption_asc">Menor consumo</option>
+                                <option value="consumption_desc">Mayor consumo</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div id="europeNotice" class="europe-notice" style="display:none;">
+                        Cargando los coches europeos (Opel, SEAT, Skoda, Dacia...). Mientras tanto se muestran
+                        los coches de EE.UU.; la lista se completar&aacute; sola.
+                    </div>
+
+                    <div id="activeFilters" class="active-filters"></div>
+
+                    <div id="loading" class="loading" style="display:none;">
+                        <div class="spinner"></div>
+                        <span id="loadingText">Buscando...</span>
+                    </div>
+
+                    <div id="searchMessage" class="search-message" style="display:none;"></div>
+                    <div id="searchResultsList" class="search-results-list"></div>
+                    <nav id="pagination" class="pagination" aria-label="Paginaci&oacute;n"></nav>
+
+                    <!-- Alta de coches que no estan en el catalogo -->
+                    <div id="addVehicleBox" class="add-vehicle-box">
+                        <div class="add-vehicle-header">
+                            <span>&iquest;No encuentras tu coche?</span>
+                            <button type="button" id="btnShowAddVehicle" class="btn-link">A&ntilde;&aacute;delo t&uacute;</button>
+                        </div>
+
+                        <form id="addVehicleForm" class="add-vehicle-form" style="display:none;" novalidate>
+                            <p id="addVehicleDisabled" class="form-note" style="display:none;">
+                                A&ntilde;adir coches nuevos a&uacute;n no est&aacute; disponible.
+                            </p>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="avMake">Marca *</label>
+                                    <input type="text" id="avMake" name="make" maxlength="30" list="avMakeList" autocomplete="off" required>
+                                    <datalist id="avMakeList"></datalist>
+                                    <small class="field-error" data-for="make"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avModel">Modelo *</label>
+                                    <input type="text" id="avModel" name="model" maxlength="40" autocomplete="off" required>
+                                    <small class="field-error" data-for="model"></small>
+                                </div>
+                                <div class="field field-wide">
+                                    <label for="avVersion">Versi&oacute;n / motor <span class="filter-hint">(opcional)</span></label>
+                                    <input type="text" id="avVersion" name="version" maxlength="60" autocomplete="off"
+                                           placeholder="Ej: 1.0 TSI 110 CV FR">
+                                    <small class="field-error" data-for="version"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avYear">A&ntilde;o *</label>
+                                    <input type="number" id="avYear" name="year" min="1950" step="1" required>
+                                    <small class="field-error" data-for="year"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avFuel">Combustible *</label>
+                                    <select id="avFuel" name="fuel" required>
+                                        <option value="gasolina">Gasolina</option>
+                                        <option value="diesel">Di&eacute;sel</option>
+                                        <option value="hibrido">H&iacute;brido</option>
+                                        <option value="hibrido_enchufable">H&iacute;brido enchufable</option>
+                                        <option value="electrico">El&eacute;ctrico</option>
+                                        <option value="glp">GLP</option>
+                                    </select>
+                                    <small class="field-error" data-for="fuel"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avTransmission">Cambio</label>
+                                    <select id="avTransmission" name="transmission">
+                                        <option value="">No lo s&eacute;</option>
+                                        <option value="manual">Manual</option>
+                                        <option value="automatica">Autom&aacute;tico</option>
+                                    </select>
+                                    <small class="field-error" data-for="transmission"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avCombined">Consumo combinado * <span class="unit-label">L/100km</span></label>
+                                    <input type="number" id="avCombined" name="combined" step="0.1" min="0" required>
+                                    <small class="field-error" data-for="combined"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avCity">Ciudad <span class="unit-label">L/100km</span> <span class="filter-hint">(opcional)</span></label>
+                                    <input type="number" id="avCity" name="city" step="0.1" min="0">
+                                    <small class="field-error" data-for="city"></small>
+                                </div>
+                                <div class="field">
+                                    <label for="avHighway">Carretera <span class="unit-label">L/100km</span> <span class="filter-hint">(opcional)</span></label>
+                                    <input type="number" id="avHighway" name="highway" step="0.1" min="0">
+                                    <small class="field-error" data-for="highway"></small>
+                                </div>
+                            </div>
+                            <p class="form-note">El consumo lo encontrar&aacute;s en la ficha t&eacute;cnica o en el ordenador de a bordo.
+                                Los coches a&ntilde;adidos se ver&aacute;n en el buscador para todos los usuarios.</p>
+                            <div id="addVehicleMessage" class="form-message" style="display:none;"></div>
+                            <div class="form-actions">
+                                <button type="button" id="btnCancelAddVehicle" class="btn-secondary">Cancelar</button>
+                                <button type="submit" id="btnSubmitAddVehicle" class="btn-search">Guardar coche</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-
-                <div class="form-group">
-                    <label for="make">Marca</label>
-                    <select id="make" onchange="loadModels()" disabled>
-                        <option value="">-- Selecciona una marca --</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="model">Modelo</label>
-                    <select id="model" onchange="loadOptions()" disabled>
-                        <option value="">-- Selecciona un modelo --</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="options">Motorizaci&oacute;n / Versi&oacute;n <span class="filter-hint">(opcional)</span></label>
-                    <select id="options" disabled>
-                        <option value="">-- Todas --</option>
-                    </select>
-                </div>
-
-                <button id="btnSearch" class="btn-search" onclick="performSearch()">
-                    &#128269; Buscar
-                </button>
-            </div>
-
-            <div id="loading" class="loading" style="display:none;">
-                <div class="spinner"></div>
-                <span>Cargando datos...</span>
-            </div>
-
-            <!-- Lista de resultados de busqueda -->
-            <div id="searchResults" class="search-results" style="display:none;">
-                <h3 id="searchResultsTitle" class="search-results-title"></h3>
-                <div id="searchResultsList" class="search-results-list"></div>
             </div>
 
             <!-- Detalles del vehiculo seleccionado -->
@@ -84,6 +195,10 @@
                             <span id="engine" class="value"></span>
                         </div>
                         <div class="info-row">
+                            <span class="label">Potencia:</span>
+                            <span id="power" class="value"></span>
+                        </div>
+                        <div class="info-row">
                             <span class="label">Transmisi&oacute;n:</span>
                             <span id="transmission" class="value"></span>
                         </div>
@@ -95,10 +210,19 @@
                             <span class="label">Combustible:</span>
                             <span id="fuelType" class="value"></span>
                         </div>
+                        <div class="info-row">
+                            <span class="label">Mercado:</span>
+                            <span id="market" class="value"></span>
+                        </div>
+                        <div class="info-row" id="registrationsRow">
+                            <span class="label">Matriculaciones:</span>
+                            <span id="registrations" class="value"></span>
+                        </div>
                     </div>
 
                     <div class="info-card consumption-card">
                         <h3>Consumo de Combustible</h3>
+                        <p id="consumptionNote" class="consumption-note"></p>
                         <div class="consumption-grid">
                             <div class="consumption-item">
                                 <div class="consumption-icon">&#127961;</div>
